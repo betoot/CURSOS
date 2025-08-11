@@ -1,0 +1,44 @@
+{% extends "inicio/encabezado.html" %}
+
+{% block titulo %}Contacto{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center my-5">
+    <div class="col-lg-5 col-md-7">
+        <div class="p-5 bg-white rounded shadow-sm border border-light">
+            <h2 class="text-center mb-4 text-dark fw-bold">Contacta con nosotros</h2>
+            <p class="text-center text-muted mb-5">
+                Envíanos tu consulta y te responderemos a la brevedad.
+            </p>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="id_nombre" name="nombre" placeholder="Tu nombre completo" required>
+                    <label for="id_nombre">Nombre</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="id_correo" name="correo" placeholder="ejemplo@correo.com" required>
+                    <label for="id_correo">Correo electrónico</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="id_cursos" name="cursos">
+                        {% for curso in cursos %}
+                            <option value="{{ curso.id }}">{{ curso.nombre }}</option>
+                        {% empty %}
+                            <option>No hay cursos disponibles</option>
+                        {% endfor %}
+                    </select>
+                    <label for="id_cursos">Selecciona un curso</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <textarea class="form-control" placeholder="Escribe aquí tu consulta" id="id_comentarios" name="comentarios" style="height: 120px"></textarea>
+                    <label for="id_comentarios">Comentarios</label>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-lg rounded-pill fw-bold btn-personalizado">Enviar mensaje</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

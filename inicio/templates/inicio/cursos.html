@@ -1,0 +1,33 @@
+{% extends "inicio/encabezado.html" %}
+
+{% block titulo %}Cursos{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col-lg-8 offset-lg-2 text-center">
+        <h1 class="display-5 fw-bold text-dark mb-4">Cursos disponibles</h1>
+        <p class="lead text-muted mb-5">
+            Explora nuestra lista de cursos. Cada uno está diseñado para que aprendas de manera práctica.
+        </p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Base de datos
+                <span class="badge bg-primary rounded-pill">¡Nuevo!</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Programación
+                <span class="badge bg-success rounded-pill">Popular</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                seguridad web
+                <span class="badge bg-info rounded-pill">Completo</span>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
